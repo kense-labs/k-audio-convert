@@ -1,7 +1,7 @@
 namespace audio_convert;
 
 import std;
-import .internal.core;
+import .internal.audio_convert_core;
 
 struct SampleConvertSpec {
     mode:   i64 = 0,
@@ -29,10 +29,10 @@ fn convert_samples(req: SampleConvertSpec&) -> SampleConvertResult {
         if req.sample < 0 || req.sample > 255 {
             return SampleConvertResult { ok: false, rc: 2, .. };
         }
-        return SampleConvertResult { ok: true, rc: 0, out_sample: core::u8_to_s16(req.sample) };
+        return SampleConvertResult { ok: true, rc: 0, out_sample: audio_convert_core::u8_to_s16(req.sample) };
     }
     if req.sample < -32768 || req.sample > 32767 {
         return SampleConvertResult { ok: false, rc: 2, .. };
     }
-    return SampleConvertResult { ok: true, rc: 0, out_sample: core::s16_to_u8(req.sample) };
+    return SampleConvertResult { ok: true, rc: 0, out_sample: audio_convert_core::s16_to_u8(req.sample) };
 }
