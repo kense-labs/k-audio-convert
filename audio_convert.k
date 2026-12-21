@@ -14,14 +14,14 @@ struct SampleConvertResult {
     out_sample: i64  = 0,
 }
 
-fn convert_diagnostic(rc: i64) -> const u8[:] {
+inline fn convert_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_convert_mode"; }
     if rc == 2 { return "input_sample_out_of_range"; }
     return "unknown_error";
 }
 
-fn convert_samples(req: SampleConvertSpec&) -> SampleConvertResult {
+inline fn convert_samples(req: SampleConvertSpec&) -> SampleConvertResult {
     if req.mode != 0 && req.mode != 1 {
         return SampleConvertResult { ok: false, rc: 1, .. };
     }
